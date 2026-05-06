@@ -243,10 +243,7 @@ _THEME = gr.themes.Soft(
     neutral_hue="slate",
 )
 
-with gr.Blocks(title="🎭 LipSync AI", theme=_THEME, css="""
-    .status-box textarea { font-family: monospace; font-size: 13px; }
-    footer { display: none !important; }
-""") as demo:
+with gr.Blocks(title="🎭 LipSync AI") as demo:
 
     gr.Markdown(
         "# 🎭 LipSync AI\n"
@@ -343,7 +340,6 @@ with gr.Blocks(title="🎭 LipSync AI", theme=_THEME, css="""
     video_out = gr.Video(
         label="Output Video",
         interactive=False,
-        show_download_button=True,
         height=420,
     )
 
@@ -389,4 +385,6 @@ if __name__ == "__main__":
         server_port=7860,
         share=False,
         show_error=True,
+        theme=_THEME,
+        css=".status-box textarea { font-family: monospace; font-size: 13px; } footer { display: none !important; }",
     )
