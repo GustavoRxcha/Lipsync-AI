@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Model weights (large binaries — download separately)
+SadTalker/checkpoints/
+SadTalker/gfpgan/weights/
+LivePortrait/pretrained_weights/
+
+# Generated outputs
+outputs/
+uploads/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+*.tmp
+*.log

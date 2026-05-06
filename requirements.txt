@@ -1,0 +1,65 @@
+# LipSync AI — requirements.txt
+# Python 3.10 or 3.11 recommended (3.12+ may have compatibility issues)
+#
+# Install:
+#   pip install -r requirements.txt
+#
+# PyTorch (MPS = Apple Silicon, CUDA = NVIDIA GPU, CPU = fallback)
+# For Mac M-series, torch >= 2.2.0 has solid MPS support.
+# Install from: https://pytorch.org/get-started/locally/
+#   pip install torch torchvision torchaudio
+# (requirements.txt lists the base packages; let pip/conda resolve torch build)
+
+# ── Web UI ──────────────────────────────────────────────────────────────────
+gradio>=4.26.0
+
+# ── PyTorch ecosystem (install separately from pytorch.org for correct build) ─
+# torch>=2.2.0
+# torchvision>=0.17.0
+# torchaudio>=2.2.0
+
+# ── Computer vision ─────────────────────────────────────────────────────────
+opencv-python>=4.9.0
+Pillow>=10.2.0
+imageio>=2.34.0
+imageio-ffmpeg>=0.4.9
+scikit-image>=0.22.0
+
+# ── Audio processing (SadTalker) ────────────────────────────────────────────
+librosa>=0.10.1
+soundfile>=0.12.1
+scipy>=1.12.0
+
+# ── Face alignment & detection ──────────────────────────────────────────────
+face-alignment>=1.3.5
+insightface>=0.7.3
+onnxruntime>=1.17.0          # CPU ONNX (face detection); use onnxruntime-silicon on Apple Silicon if available
+
+# ── Model loading ────────────────────────────────────────────────────────────
+safetensors>=0.4.2
+huggingface-hub>=0.22.0      # for hf_hub_download / huggingface-cli
+
+# ── Config & utilities ──────────────────────────────────────────────────────
+omegaconf>=2.3.0
+einops>=0.7.0
+pyyaml>=6.0.1
+tqdm>=4.66.0
+requests>=2.31.0
+gdown>=5.1.0                 # Google Drive model downloads (SadTalker checkpoints)
+
+# ── Video processing ────────────────────────────────────────────────────────
+ffmpeg-python>=0.2.0         # Python bindings (also needs system ffmpeg via brew)
+
+# ── SadTalker additional deps ───────────────────────────────────────────────
+basicsr>=1.4.2
+facexlib>=0.3.0
+realesrgan>=0.3.0            # for GFPGAN face enhancer (optional)
+gfpgan>=1.3.8                # face enhancer (optional, set enhancer=gfpgan in UI)
+
+# ── LivePortrait additional deps ────────────────────────────────────────────
+tyro>=0.7.3
+lmdb>=1.4.1
+rich>=13.7.0
+
+# ── Numpy (pin below 2.x for broad compat) ──────────────────────────────────
+numpy>=1.24.0,<2.0
